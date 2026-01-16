@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getWorkflowRunStatus } from '../utils/github';
+import { getWorkflowRunStatus } from '../utils/semaphore';
 import { clearBackendUrl } from '../utils/backendUrl';
 import { storageManager } from '../utils/storageManager';
 
 /**
- * Custom hook to monitor GitHub workflow status
+ * Custom hook to monitor Semaphore workflow status
  * Detects when backend workflow stops/crashes and auto-resets UI
  */
 export const useWorkflowMonitor = (showToast) => {
@@ -47,19 +47,13 @@ export const useWorkflowMonitor = (showToast) => {
       }
 
       // Check if workflow has stopped
-      if (result.status === 'completed') {
-        // Workflow completed - could be success, failure, or cancelled
+      if (result.state === 'done') {
+        // Workflow completed - check result
         let reason = 'Workflow completed';
 
-        if (result.conclusion === 'success') {
-          reason = 'Workflow finished successfully';
-        } else if (result.conclusion === 'failure') {
-          reason = 'Workflow failed';
-        } else if (result.conclusion === 'cancelled') {
-          reason = 'Workflow was cancelled';
-        } else if (result.conclusion === 'timed_out') {
-          reason = 'Workflow timed out';
-        }
+        // Note: Semaphore doesn't return conclusion in workflow status
+        // You may need to check pipeline status for detailed result
+        reason = 'Workflow finished';
 
         resetDeploymentState(reason);
       }

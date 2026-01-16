@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaAndroid, FaApple, FaGlobe, FaSignOutAlt, FaRocket, FaWifi, FaCloudUploadAlt, FaTimesCircle } from 'react-icons/fa';
-import { triggerWorkflow, pollWorkflowUntilRunning, cancelWorkflowRun, getLatestRunningWorkflowId } from '../../utils/github';
+// Import Semaphore CI utilities instead of GitHub
+import { triggerWorkflow, pollWorkflowUntilRunning, cancelWorkflowRun, getLatestRunningWorkflowId } from '../../utils/semaphore';
 import { setBackendUrl, clearBackendUrl } from '../../utils/backendUrl';
 import { storageManager } from '../../utils/storageManager';
 import DeploymentModal from '../DeploymentModal';
